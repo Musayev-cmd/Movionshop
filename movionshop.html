@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovionShop — Premium Rəqəmsal Məhsullar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background-color: #0d0d0f; }
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(124,58,237,0.12); }
+        .buy-btn {
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            transition: all 0.3s ease;
+        }
+        .buy-btn:hover { background: linear-gradient(135deg, #6d28d9, #1d4ed8); transform: scale(1.03); }
+        .price-tag {
+            background: linear-gradient(135deg, rgba(124,58,237,0.15), rgba(37,99,235,0.15));
+            border: 1px solid rgba(124,58,237,0.25);
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0d0d0f; }
+        ::-webkit-scrollbar-thumb { background: #2d2d35; border-radius: 3px; }
+        .hero-bg { background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.18) 0%, transparent 65%); }
+        .divider { background: linear-gradient(90deg, transparent, rgba(124,58,237,0.4), transparent); height: 1px; }
+        .nav-blur { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .feature-tag {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+        @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.5} }
+        .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+        .float { animation: float 4s ease-in-out infinite; }
+        .wa-float {
+            box-shadow: 0 4px 24px rgba(34,197,94,0.45);
+            transition: all 0.3s ease;
+        }
+        .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(34,197,94,0.6); }
+    </style>
+</head>
+<body class="bg-[#0d0d0f] text-white min-h-screen">
+
+<!-- ── NAVBAR ── -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-[#0d0d0f]/85 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center text-sm font-black">M</div>
+            <span class="text-xl font-black gradient-text tracking-tight">MovionShop</span>
+        </div>
+        <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+            <a href="#streaming" class="hover:text-white transition-colors">Streaming</a>
+            <a href="#ai" class="hover:text-white transition-colors">AI Alətlər</a>
+            <a href="#creative" class="hover:text-white transition-colors">Yaradıcılıq</a>
+            <a href="#games" class="hover:text-white transition-colors">Oyunlar</a>
+        </div>
+        <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank"
+           class="buy-btn text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp
+        </a>
+    </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero-bg pt-32 pb-24 px-4 text-center">
+    <div class="max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/20 rounded-full px-4 py-2 text-sm text-violet-300 mb-8">
+            <span class="w-2 h-2 bg-violet-400 rounded-full pulse-dot"></span>
+            Premium Rəqəmsal Məhsullar Mağazası
+        </div>
+        <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+            <span class="text-white">Rəqəmsal</span><br>
+            <span class="gradient-text">Azadlığın</span><br>
+            <span class="text-white">Ünvanı</span>
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+            Spotify, YouTube, Netflix, ChatGPT, Steam və daha çox — ən aşağı qiymətlərlə, sürətli aktivasiya ilə.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="#products" class="buy-btn text-white font-bold px-8 py-4 rounded-xl text-lg inline-flex items-center justify-center gap-2">
+                Məhsullara Bax
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank"
+               class="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-semibold px-8 py-4 rounded-xl text-lg inline-flex items-center justify-center gap-2 transition-all">
+                <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş Ver
+            </a>
+        </div>
+        <div class="mt-16 grid grid-cols-3 gap-8 max-w-xs mx-auto">
+            <div class="text-center"><div class="text-2xl font-black text-white">500+</div><div class="text-gray-600 text-xs mt-1">Müştəri</div></div>
+            <div class="text-center border-x border-white/5"><div class="text-2xl font-black text-white">24/7</div><div class="text-gray-600 text-xs mt-1">Dəstək</div></div>
+            <div class="text-center"><div class="text-2xl font-black text-white">9+</div><div class="text-gray-600 text-xs mt-1">Məhsul</div></div>
+        </div>
+    </div>
+</section>
+
+<div class="divider mx-8 mb-4"></div>
+
+<!-- ══════════════════════════════════════════
+     PRODUCTS
+══════════════════════════════════════════ -->
+<section id="products" class="py-16 px-4">
+<div class="max-w-7xl mx-auto">
+
+<!-- ── STREAMING ── -->
+<div id="streaming" class="mb-24">
+    <div class="flex items-center gap-4 mb-10">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-2xl">🎵</div>
+        <div>
+            <h2 class="text-3xl font-black text-white">Musiqi & Video Streaming</h2>
+            <p class="text-gray-500 text-sm mt-0.5">Sonsuz əyləncə üçün premium abunəliklər</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+
+        <!-- Spotify -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-green-700 flex items-center justify-center text-2xl">🎵</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white leading-tight">Spotify<br>Premium</h3>
+                    </div>
+                </div>
+                <span class="bg-green-500/10 text-green-400 text-xs font-bold px-2.5 py-1 rounded-full border border-green-500/20 whitespace-nowrap">Populyar</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">100M+ mahnı, 5M+ podcast. Reklamsız dinləyin, oflayn yükləyin, 320 kbps keyfiyyət. Bütün cihazlarda işləyir.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Reklamız</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Oflayn</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ 320kbps</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">1 ay</div><div class="text-white font-bold">4.50 ₼</div></div>
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">3 ay</div><div class="text-white font-bold">11.99 ₼</div></div>
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">6 ay</div><div class="text-white font-bold">22.50 ₼</div></div>
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">1 il</div><div class="text-white font-bold">41.99 ₼</div></div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+        <!-- YouTube -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-red-800 flex items-center justify-center text-2xl">▶️</div>
+                <h3 class="text-lg font-bold text-white">YouTube<br>Premium</h3>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Reklamız video izləyin, arxa planda çalın, oflayn yükləyin. YouTube Music Premium də daxildir.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Reklamız</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Arxa plan</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ YT Music</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">1 ay</div><div class="text-white font-bold">5.80 ₼</div></div>
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">3 ay</div><div class="text-white font-bold">16.99 ₼</div></div>
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">6 ay</div><div class="text-white font-bold">32.99 ₼</div></div>
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">1 il</div><div class="text-white font-bold">64.99 ₼</div></div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+        <!-- Netflix -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-red-950 flex items-center justify-center text-2xl">🎬</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white leading-tight">Netflix<br>4K Premium</h3>
+                    </div>
+                </div>
+                <span class="bg-red-500/10 text-red-400 text-xs font-bold px-2 py-1 rounded-full border border-red-500/20">4K</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">4K Ultra HD + HDR keyfiyyət, eyni anda 4 ekran, oflayn yükləmə. Dünya miqyasında kontent kitabxanası.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ 4K UHD</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ HDR10</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ 4 ekran</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">1 ay</div><div class="text-white font-bold">4.99 ₼</div></div>
+                <div class="price-tag rounded-xl p-2.5 text-center"><div class="text-gray-500 text-xs">3 ay</div><div class="text-white font-bold">12.99 ₼</div></div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+        <!-- Yandex Plus -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-2xl">⭐</div>
+                <h3 class="text-lg font-bold text-white">Yandex<br>PLUS</h3>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Yandex ekosisteminə tam giriş — Yandex Music, Kinopoisk Premium, sürücü bonusları, Plus xalları.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Yandex Music</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Kinopoisk</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Plus xalları</span>
+            </div>
+            <div class="price-tag rounded-xl p-4 text-center mb-4">
+                <div class="text-gray-500 text-xs mb-1">1 ay</div>
+                <div class="text-white font-black text-3xl">3.49 ₼</div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+    </div>
+</div><!-- /streaming -->
+
+<div class="divider mb-20"></div>
+
+<!-- ── AI TOOLS ── -->
+<div id="ai" class="mb-24">
+    <div class="flex items-center gap-4 mb-10">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-800 flex items-center justify-center text-2xl">🤖</div>
+        <div>
+            <h2 class="text-3xl font-black text-white">Süni İntelekt (AI) Alətləri</h2>
+            <p class="text-gray-500 text-sm mt-0.5">Dünyanın ən güclü AI modellərinə premium giriş</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+        <!-- ChatGPT Plus -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-2xl">🧠</div>
+                <div><h3 class="text-lg font-bold text-white">ChatGPT Plus</h3><p class="text-gray-600 text-xs">OpenAI</p></div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">GPT-4o modeli ilə limitsiz söhbət, DALL-E 3 ilə şəkil yaratma, kod yazma, data analizi. Yeni funksiyalara ilk giriş.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ GPT-4o</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ DALL-E 3</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Limitsiz</span>
+            </div>
+            <div class="price-tag rounded-xl p-4 text-center mb-4">
+                <div class="text-gray-500 text-xs mb-1">1 ay</div>
+                <div class="text-white font-black text-3xl">33.99 ₼</div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+        <!-- GPT GO -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-violet-500/25 card-hover flex flex-col" style="box-shadow:0 0 30px rgba(124,58,237,0.08)">
+            <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-blue-700 flex items-center justify-center text-2xl">⚡</div>
+                    <div><h3 class="text-lg font-bold text-white">GPT GO</h3><p class="text-gray-600 text-xs">OpenAI</p></div>
+                </div>
+                <span class="bg-violet-500/15 text-violet-300 text-xs font-bold px-2.5 py-1 rounded-full border border-violet-500/25">1 İL</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Tam il boyunca GPT xidmətindən fasiləsiz istifadə edin. Uzunmüddətli istifadəçilər üçün ən sərfəli seçim.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ 1 il müddət</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Ən sərfəli</span>
+            </div>
+            <div class="price-tag rounded-xl p-4 text-center mb-4">
+                <div class="text-gray-500 text-xs mb-1">1 il</div>
+                <div class="text-white font-black text-3xl">34.99 ₼</div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+        <!-- Claude Plus -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-400 to-pink-600 flex items-center justify-center text-2xl">🔮</div>
+                <div><h3 class="text-lg font-bold text-white">Claude Plus</h3><p class="text-gray-600 text-xs">Anthropic</p></div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Anthropic-in ən güclü AI modeli. Dərin analitik düşüncə, uzun mətnlər, kod, tədqiqat. Ən güvənli AI hesab olunur.</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Claude Sonnet</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Analitik</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Kod</span>
+            </div>
+            <div class="price-tag rounded-xl p-4 text-center mb-4">
+                <div class="text-gray-500 text-xs mb-1">1 ay</div>
+                <div class="text-white font-black text-3xl">33.99 ₼</div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+        <!-- Gemini Plus -->
+        <div class="bg-[#141418] rounded-2xl p-5 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-start justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-cyan-500 flex items-center justify-center text-2xl">💎</div>
+                    <div><h3 class="text-lg font-bold text-white">Gemini Plus</h3><p class="text-gray-600 text-xs">Google</p></div>
+                </div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-4">Google-un Gemini Ultra modeli. Google xidmətləri ilə tam inteqrasiya — Gmail, Docs, Search. 5 ay qarantiya ilə!</p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Gemini Ultra</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Google inteqr.</span>
+                <span class="feature-tag text-xs px-2 py-1 rounded-md" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#34d399">🛡 5 ay qarantiya</span>
+            </div>
+            <div class="price-tag rounded-xl p-4 text-center mb-4">
+                <div class="text-gray-500 text-xs mb-1">1 il</div>
+                <div class="text-white font-black text-3xl">29.99 ₼</div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-2.5 rounded-xl flex items-center justify-center gap-2 text-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+    </div>
+</div><!-- /ai -->
+
+<div class="divider mb-20"></div>
+
+<!-- ── CREATIVE TOOLS ── -->
+<div id="creative" class="mb-24">
+    <div class="flex items-center gap-4 mb-10">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-700 flex items-center justify-center text-2xl">🎨</div>
+        <div>
+            <h2 class="text-3xl font-black text-white">Yaradıcı Alətlər</h2>
+            <p class="text-gray-500 text-sm mt-0.5">Video montaj, qrafik dizayn üçün peşəkar abunəliklər</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- CapCut PRO -->
+        <div class="bg-[#141418] rounded-2xl p-6 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-start justify-between mb-5">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-900 border border-white/10 flex items-center justify-center text-3xl">✂️</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">CapCut PRO</h3>
+                        <p class="text-gray-500 text-sm">Video Redaktə</p>
+                    </div>
+                </div>
+                <span class="bg-pink-500/10 text-pink-400 text-xs font-bold px-2.5 py-1 rounded-full border border-pink-500/20">PRO</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                Peşəkar video montaj platforması. Bütün PRO effektlər, AI video yaratma, arxa fon silmə, avtomatik altyazı,
+                yüksək keyfiyyətli 4K ixrac, reklamsız istifadə. TikTok, Instagram Reels, YouTube üçün ideal.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ PRO effektlər</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ AI funksiyalar</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ 4K ixrac</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Reklamız</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Bütün şablonlar</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mb-5">
+                <div class="price-tag rounded-xl p-3 text-center"><div class="text-gray-500 text-xs">1 ay</div><div class="text-white font-bold text-lg">3.99 ₼</div></div>
+                <div class="price-tag rounded-xl p-3 text-center"><div class="text-gray-500 text-xs">3 ay</div><div class="text-white font-bold text-lg">9.99 ₼</div></div>
+                <div class="price-tag rounded-xl p-3 text-center"><div class="text-gray-500 text-xs">6 ay</div><div class="text-white font-bold text-lg">17.99 ₼</div></div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+        <!-- Canva PRO -->
+        <div class="bg-[#141418] rounded-2xl p-6 border border-white/5 card-hover flex flex-col">
+            <div class="flex items-start justify-between mb-5">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-3xl">🖌️</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-white">Canva PRO</h3>
+                        <p class="text-gray-500 text-sm">Qrafik Dizayn</p>
+                    </div>
+                </div>
+                <span class="bg-cyan-500/10 text-cyan-400 text-xs font-bold px-2.5 py-1 rounded-full border border-cyan-500/20">PRO</span>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed mb-5">
+                Dünyanın ən populyar dizayn platforması. 100M+ premium şablon və element, AI ilə şəkil yaratma,
+                brend dəsti, 1TB yaddaş, fon silmə, animasiya. Biznes kartı, logo, sosial media — hamısı bir yerdə.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-5">
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ 100M+ şablon</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ AI dizayn</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Brend dəsti</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ 1TB yaddaş</span>
+                <span class="feature-tag text-gray-400 text-xs px-2 py-1 rounded-md">✓ Animasiya</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-5">
+                <div class="price-tag rounded-xl p-3 text-center">
+                    <div class="text-gray-500 text-xs">1 ay</div>
+                    <div class="text-white font-bold text-lg">1.49 ₼</div>
+                </div>
+                <div class="price-tag rounded-xl p-3 text-center border border-violet-500/30" style="background:linear-gradient(135deg,rgba(124,58,237,0.2),rgba(37,99,235,0.2))">
+                    <div class="text-violet-300 text-xs font-semibold">12 ay 🔥</div>
+                    <div class="text-white font-bold text-lg">2.99 ₼</div>
+                </div>
+            </div>
+            <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn mt-auto w-full text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                Sifariş et
+            </a>
+        </div>
+
+    </div>
+</div><!-- /creative -->
+
+<div class="divider mb-20"></div>
+
+<!-- ── GAMES ── -->
+<div id="games" class="mb-16">
+    <div class="flex items-center gap-4 mb-10">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-800 flex items-center justify-center text-2xl">🎮</div>
+        <div>
+            <h2 class="text-3xl font-black text-white">Oyunlar</h2>
+            <p class="text-gray-500 text-sm mt-0.5">Steam offline aktivasiya — istənilən oyun</p>
+        </div>
+    </div>
+
+    <!-- Steam Featured -->
+    <div class="bg-[#141418] rounded-2xl p-8 border border-blue-500/20 card-hover" style="box-shadow:0 0 40px rgba(59,130,246,0.06)">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center gap-8">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-800 flex items-center justify-center text-5xl flex-shrink-0 float">🎮</div>
+            <div class="flex-1">
+                <div class="flex flex-wrap items-center gap-3 mb-3">
+                    <h3 class="text-2xl font-black text-white">Steam Offline Aktivasiya</h3>
+                    <span class="bg-blue-500/10 text-blue-400 text-xs font-bold px-3 py-1 rounded-full border border-blue-500/20">Offline</span>
+                    <span class="bg-green-500/10 text-green-400 text-xs font-bold px-3 py-1 rounded-full border border-green-500/20">İstənilən oyun</span>
+                </div>
+                <p class="text-gray-400 leading-relaxed mb-5">
+                    Steam platformasındakı <strong class="text-white">istənilən oyunu</strong> offline rejimdə aktivlaşdırın.
+                    GTA V, Red Dead Redemption 2, Cyberpunk 2077, Elden Ring, FIFA, Call of Duty — siz seçin, biz dərhal aktivləşdiririk.
+                    İnternet bağlantısına ehtiyac yoxdur, əla məhsuldarlıq üçün idealdir.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <span class="feature-tag text-gray-400 text-sm px-3 py-1.5 rounded-lg">✓ İstənilən oyun</span>
+                    <span class="feature-tag text-gray-400 text-sm px-3 py-1.5 rounded-lg">✓ Offline rejim</span>
+                    <span class="feature-tag text-gray-400 text-sm px-3 py-1.5 rounded-lg">✓ Sürətli çatdırılma</span>
+                    <span class="feature-tag text-gray-400 text-sm px-3 py-1.5 rounded-lg">✓ DLC dəstəyi</span>
+                    <span class="feature-tag text-gray-400 text-sm px-3 py-1.5 rounded-lg">✓ Bütün janrlar</span>
+                </div>
+            </div>
+            <div class="flex flex-col items-center gap-4 flex-shrink-0">
+                <div class="price-tag rounded-2xl px-10 py-5 text-center">
+                    <div class="text-gray-500 text-sm mb-1">Sabit qiymət</div>
+                    <div class="text-white font-black text-5xl">4.99 ₼</div>
+                    <div class="text-gray-600 text-xs mt-2">oyun başına</div>
+                </div>
+                <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank" class="buy-btn text-white font-bold py-3.5 px-8 rounded-xl flex items-center gap-2 w-full justify-center">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    Oyun Sifariş Et
+                </a>
+            </div>
+        </div>
+    </div>
+</div><!-- /games -->
+
+</div><!-- /max-w -->
+</section>
+
+<!-- ── WHY US ── -->
+<section class="py-20 px-4 bg-[#0f0f12]">
+    <div class="max-w-5xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-black text-white mb-3">Niyə MovionShop?</h2>
+        <p class="text-gray-600 mb-14">Hər sifariş arxasında etibarlı xidmət dayanır</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[#141418] rounded-2xl p-6 border border-white/5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center text-2xl mx-auto mb-4">⚡</div>
+                <h3 class="text-white font-bold text-lg mb-2">Sürətli Aktivasiya</h3>
+                <p class="text-gray-500 text-sm">WhatsApp üzərindən sifariş verin — adətən 5-30 dəqiqə ərzində aktivasiya tamamlanır</p>
+            </div>
+            <div class="bg-[#141418] rounded-2xl p-6 border border-white/5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-violet-600 flex items-center justify-center text-2xl mx-auto mb-4">🛡️</div>
+                <h3 class="text-white font-bold text-lg mb-2">Etibarlı & Qarantiyalı</h3>
+                <p class="text-gray-500 text-sm">500+ razı müştəri, keyfiyyətli məhsullar. Bəzi məhsullarda qarantiya təklifi mövcuddur</p>
+            </div>
+            <div class="bg-[#141418] rounded-2xl p-6 border border-white/5">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-2xl mx-auto mb-4">💰</div>
+                <h3 class="text-white font-bold text-lg mb-2">Ən Aşağı Qiymət</h3>
+                <p class="text-gray-500 text-sm">Bazar qiymətlərindən xeyli aşağı. Premium keyfiyyət, cib dostu qiymət</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+        <div class="p-px rounded-3xl" style="background:linear-gradient(135deg,rgba(124,58,237,0.6),rgba(37,99,235,0.6))">
+            <div class="bg-[#0f0f12] rounded-3xl p-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-4">Hazırsınız? Başlayaq!</h2>
+                <p class="text-gray-400 mb-8">WhatsApp üzərindən sifariş verin, dərhal aktivasiya alın</p>
+                <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank"
+                   class="buy-btn text-white font-black px-10 py-4 rounded-2xl text-lg inline-flex items-center gap-3">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                    WhatsApp-da Yazın
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="border-t border-white/5 py-10 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center text-xs font-black">M</div>
+            <span class="font-black gradient-text">MovionShop</span>
+        </div>
+        <p class="text-gray-700 text-xs text-center">© 2025 MovionShop · Bütün hüquqlar qorunur · Rəqəmsal məhsullar mağazası</p>
+        <!-- Subtle contact — low contrast, visible on hover -->
+        <a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank"
+           class="text-gray-800 hover:text-gray-500 transition-colors text-xs flex items-center gap-1.5 select-none">
+            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            +994 70 399 90 86
+        </a>
+    </div>
+</footer>
+
+<!-- ── FLOATING WHATSAPP ── -->
+<a href="https://wa.me/message/TXPXQTTTUS4WJ1" target="_blank"
+   class="wa-float fixed bottom-6 right-6 w-14 h-14 bg-green-500 hover:bg-green-400 rounded-full flex items-center justify-center z-50">
+    <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+</body>
+</html>
